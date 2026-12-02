@@ -11,7 +11,7 @@
     { date: "2026-11-21", startTime: "19:00", endTime: "21:00", venue: "田尻", fee: "1名 ¥1,000" },
     { date: "2026-12-13", startTime: "15:00", endTime: "17:00", venue: "泉佐野市オークアリーナ", fee: "1名 ¥1,000", address: { streetAddress: "南中樫井428-1", addressLocality: "泉佐野市", addressRegion: "大阪府", postalCode: "598-0035", addressCountry: "JP" } },
     { date: "2026-12-19", startTime: "19:00", endTime: "21:00", venue: "泉佐野市オークアリーナ", fee: "1名 ¥1,000", address: { streetAddress: "南中樫井428-1", addressLocality: "泉佐野市", addressRegion: "大阪府", postalCode: "598-0035", addressCountry: "JP" } },
-    { date: "2026-12-31", startTime: "08:00", endTime: "11:00", venue: "和泉スポーツヴィレッジ", fee: "LINEでご確認ください", title: "西野チャレンジカップ蹴り納め", description: "フルコートサッカーを開催します。" },
+    { date: "2026-12-31", startTime: "08:00", endTime: "11:00", venue: "和泉スポーツヴィレッジ", fee: "1名 約¥1,000〜¥1,500", title: "西野チャレンジカップ蹴り納め", description: "フルコートサッカーを開催します。" },
     { date: "2027-01-10", startTime: "17:00", endTime: "19:00", venue: "泉佐野市オークアリーナ", fee: "1名 ¥1,000", address: { streetAddress: "南中樫井428-1", addressLocality: "泉佐野市", addressRegion: "大阪府", postalCode: "598-0035", addressCountry: "JP" } },
     { date: "2027-01-16", startTime: "19:00", endTime: "21:00", venue: "泉佐野市オークアリーナ", fee: "1名 ¥1,000", address: { streetAddress: "南中樫井428-1", addressLocality: "泉佐野市", addressRegion: "大阪府", postalCode: "598-0035", addressCountry: "JP" } },
     { date: "2027-01-24", startTime: "15:00", endTime: "17:00", venue: "泉佐野市オークアリーナ", fee: "1名 ¥1,000", address: { streetAddress: "南中樫井428-1", addressLocality: "泉佐野市", addressRegion: "大阪府", postalCode: "598-0035", addressCountry: "JP" } }
