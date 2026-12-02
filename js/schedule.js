@@ -10,7 +10,11 @@
     { date: "2026-11-15", startTime: "15:00", endTime: "17:00", venue: "田尻", fee: "1名 ¥1,000" },
     { date: "2026-11-21", startTime: "19:00", endTime: "21:00", venue: "田尻", fee: "1名 ¥1,000" },
     { date: "2026-12-13", startTime: "15:00", endTime: "17:00", venue: "泉佐野市オークアリーナ", fee: "1名 ¥1,000", address: { streetAddress: "南中樫井428-1", addressLocality: "泉佐野市", addressRegion: "大阪府", postalCode: "598-0035", addressCountry: "JP" } },
-    { date: "2026-12-19", startTime: "19:00", endTime: "21:00", venue: "泉佐野市オークアリーナ", fee: "1名 ¥1,000", address: { streetAddress: "南中樫井428-1", addressLocality: "泉佐野市", addressRegion: "大阪府", postalCode: "598-0035", addressCountry: "JP" } }
+    { date: "2026-12-19", startTime: "19:00", endTime: "21:00", venue: "泉佐野市オークアリーナ", fee: "1名 ¥1,000", address: { streetAddress: "南中樫井428-1", addressLocality: "泉佐野市", addressRegion: "大阪府", postalCode: "598-0035", addressCountry: "JP" } },
+    { date: "2026-12-31", startTime: "08:00", endTime: "11:00", venue: "和泉スポーツヴィレッジ", fee: "LINEでご確認ください", title: "西野チャレンジカップ蹴り納め", description: "フルコートサッカーを開催します。" },
+    { date: "2027-01-10", startTime: "17:00", endTime: "19:00", venue: "泉佐野市オークアリーナ", fee: "1名 ¥1,000", address: { streetAddress: "南中樫井428-1", addressLocality: "泉佐野市", addressRegion: "大阪府", postalCode: "598-0035", addressCountry: "JP" } },
+    { date: "2027-01-16", startTime: "19:00", endTime: "21:00", venue: "泉佐野市オークアリーナ", fee: "1名 ¥1,000", address: { streetAddress: "南中樫井428-1", addressLocality: "泉佐野市", addressRegion: "大阪府", postalCode: "598-0035", addressCountry: "JP" } },
+    { date: "2027-01-24", startTime: "15:00", endTime: "17:00", venue: "泉佐野市オークアリーナ", fee: "1名 ¥1,000", address: { streetAddress: "南中樫井428-1", addressLocality: "泉佐野市", addressRegion: "大阪府", postalCode: "598-0035", addressCountry: "JP" } }
   ];
 
   var weekdays = ["日", "月", "火", "水", "木", "金", "土"];
@@ -68,6 +72,12 @@
           "<strong><span>" + d.month + "</span>/" + d.day + "</strong>" +
           "<em>（" + d.weekday + "）</em>" +
           "<b>" + session.startTime + "–" + session.endTime + "</b>";
+        if (session.title) {
+          var note = el("div", "", session.title + "｜フルコートサッカー");
+          note.style.gridColumn = "1 / -1";
+          note.style.fontSize = "0.8rem";
+          row.appendChild(note);
+        }
         root.appendChild(row);
       });
     } else {
@@ -99,6 +109,7 @@
         ["VENUE", next.venue],
         ["FEE", next.fee]
       ];
+      if (next.title) rows.unshift(["EVENT", next.title], ["TYPE", "フルコートサッカー"]);
       rows.forEach(function (r) {
         var row = el("div", "", "<small>" + r[0] + "</small><strong>" + r[1] + "</strong>");
         main.appendChild(row);
@@ -135,6 +146,7 @@
         "<div class=\"schedule-event-number\">" + String(index + 1).padStart(2, "0") + "</div>" +
         "<div class=\"schedule-event-date\"><small>" + d.year + "</small><strong>" + d.month + "/" + d.day + "</strong><span>（" + d.weekday + "）</span></div>" +
         "<dl>" +
+          (session.title ? "<div><dt>イベント</dt><dd>" + session.title + "</dd></div><div><dt>内容</dt><dd>フルコートサッカー</dd></div>" : "") +
           "<div><dt>時間</dt><dd>" + session.startTime + "–" + session.endTime + "</dd></div>" +
           "<div><dt>会場</dt><dd>" + session.venue + "</dd></div>" +
           "<div><dt>参加費</dt><dd>" + session.fee + "</dd></div>" +
@@ -156,12 +168,12 @@
       "@graph": upcoming.map(function (session) {
         return {
           "@type": "SportsEvent",
-          "name": "SERIE W 個人参加型フットサル",
+          "name": session.title || "SERIE W 個人参加型フットサル",
           "startDate": session.date + "T" + session.startTime + ":00+09:00",
           "endDate": session.date + "T" + session.endTime + ":00+09:00",
           "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
           "eventStatus": "https://schema.org/EventScheduled",
-          "description": "初心者・ひとり参加歓迎の個人参加型フットサルです。上手い・下手に関係なく気軽に参加できます。参加費は1名1,000円です。",
+          "description": session.description || "初心者・ひとり参加歓迎の個人参加型フットサルです。上手い・下手に関係なく気軽に参加できます。参加費は1名1,000円です。",
           "image": [
             "https://seriew.com/og.png"
           ],
@@ -173,13 +185,13 @@
             "@type": "Place",
             "name": session.venue
           },
-          "offers": {
+          ...(!session.title ? { "offers": {
             "@type": "Offer",
             "url": "https://seriew.com/schedule/",
             "price": 1000,
             "priceCurrency": "JPY",
             "availability": "https://schema.org/InStock"
-          },
+          } } : {}),
           "organizer": {
             "@type": "Organization",
             "@id": "https://seriew.com/#organization",
