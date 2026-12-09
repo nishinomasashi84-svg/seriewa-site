@@ -1,0 +1,50 @@
+:root{--paper:#f4f0e6;--cream:#fffaf0;--card:#fffdf8;--dark:#143b2c;--red:#b92f38;--red2:#a92632;--green:#167344;--green2:#135e3d;--yellow:#e8be67;--blue:#d9e5d9;--blue2:#cee0d3;}
+html{scroll-padding-top:16px}
+.festive-strip{background:#143b2c;color:#fff4d5;text-align:center;font-size:13px;font-weight:900;letter-spacing:.17em;padding:11px 8px}
+.r-photo-marquee{background:#143b2c}
+.r-hero{background:radial-gradient(circle at 12% 12%,#ffffff26 0 2px,transparent 3px),radial-gradient(circle at 80% 30%,#ffffff26 0 3px,transparent 4px),linear-gradient(135deg,#153d2e,#245d43);background-size:57px 57px,93px 93px,auto;color:#fff9e9;padding-top:45px;grid-template-columns:minmax(0,1fr) minmax(0,510px)}
+.r-hero h1,.r-hero .r-eyebrow,.r-hero .r-hero-lead{color:#fff9e9}
+.r-hero h1 em{color:#f6ce75}
+.r-hero .r-eyebrow i{background:#f6ce75}
+.season-label{display:inline-block;background:#b92f38;color:white;border:1px solid #f6ce75;border-radius:30px;padding:7px 14px;font-size:12px;font-weight:900;letter-spacing:.1em;margin:18px 0}
+.r-hero-schedule{color:#143b2c;min-width:0}
+.calendar{padding:0 0 8px}
+.month-switch{display:flex;gap:6px;margin:10px 0 14px}
+.month-switch button{flex:1;min-height:44px;border:1px solid #d5d8cf;border-radius:10px;background:#f5f2e9;font-weight:900;color:#143b2c;cursor:pointer;font-size:14px}
+.month-switch button[aria-pressed=true]{background:#143b2c;color:white;border-color:#143b2c}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.weekday{text-align:center;font-weight:800;font-size:13px;padding:6px 0;color:#5d665c}
+.day,.padding-day{min-height:43px;display:flex;align-items:center;justify-content:center;position:relative;border-radius:8px;font-size:14px}
+.day{background:#f4f2eb;color:#414c43;border:1px solid transparent}
+button.day{font-weight:900;background:#d9eadc;color:#143b2c;border:1px solid #8bb99c;cursor:pointer;flex-direction:column}
+button.day.special{background:#fae0df;color:#a92632;border-color:#d89b9e}
+button.day[aria-pressed=true]{outline:2px solid #143b2c;outline-offset:1px}
+button.day.special[aria-pressed=true]{outline-color:#b92f38}
+.day small{font-size:10px;line-height:10px}
+.cal-hint{font-size:12px;color:#53645a;margin:10px 0 12px}
+.event-detail{border:1px solid #d4d9cb;padding:15px;border-radius:12px;background:#fdfaf3;display:grid;gap:7px}
+.event-detail.special{border-color:#d9a0a0;background:#fff0ed}
+.event-detail .event-tag{color:#a92632;font-size:12px;font-weight:900;letter-spacing:.08em}
+.event-detail h3{font-size:20px;letter-spacing:0}
+.event-detail p{font-size:14px;line-height:1.5}
+.event-detail a{display:block;background:#167344;color:white;text-align:center;padding:12px;border-radius:8px;font-weight:900;margin-top:4px}
+#event-list{display:grid;gap:5px;margin-top:10px}
+.event-row{display:flex;align-items:center;text-align:left;gap:10px;padding:9px 11px;border:1px solid #e1ded4;border-radius:8px;background:white;color:#143b2c;font-size:13px;cursor:pointer}
+.event-row strong{font-size:16px;min-width:45px}.event-row[aria-pressed=true]{background:#e3eee3;border-color:#82ac90}.event-row.special{color:#a92632}
+.r-cta{background:#b92f38}.r-cta h2,.r-cta p{color:#fff9e9}
+button:focus-visible,a:focus-visible{outline:3px solid #e5aa34;outline-offset:3px}
+@media(max-width:900px){.r-hero{grid-template-columns:1fr;padding:30px 5vw 65px}.r-hero-schedule{max-width:560px;width:100%;margin:auto}.r-hero-copy{max-width:640px}.r-hero h1{font-size:clamp(36px,8vw,66px)}}
+@media(max-width:380px){.calendar-grid{gap:3px}.r-hero-schedule{padding:12px!important}.month-switch button{font-size:13px}.day{min-height:42px}.event-detail h3{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+body .r-hero{background:radial-gradient(circle at 12% 12%,#ffffff26 0 2px,transparent 3px),radial-gradient(circle at 80% 30%,#ffffff26 0 3px,transparent 4px),linear-gradient(135deg,#153d2e,#245d43)!important;background-size:57px 57px,93px 93px,auto!important;align-items:start!important}
+body .r-hero-copy{align-self:start!important;padding-top:25px!important}
+body .r-hero h1{color:#fff9e9!important}
+body .r-hero h1 em{color:#f6ce75!important}
+body .r-hero .r-hero-lead,body .r-hero .r-eyebrow{color:#fff9e9!important}
+body .r-hero-copy .season-label{display:table;margin:17px 0}
+body .r-hero::before{opacity:.08!important}
+body .r-cta{background:#b92f38!important}
+@media(max-width:900px){body .r-hero{grid-template-columns:minmax(0,1fr)!important;gap:22px!important;padding:28px 5vw 65px!important}body .r-hero-copy{padding-top:0!important}}
+@media(max-width:760px){body .r-floating-line{display:none!important}.festive-strip{font-size:11px;letter-spacing:.10em}.event-detail p{font-size:15px}.calendar-grid button.day{min-height:44px}}
+
+.christmas-2026 .r-hero-facts{display:none!important}.christmas-2026 .r-hero-schedule-actions{margin-top:12px}.christmas-2026 .r-hero-board.calendar{background:none;border:0;padding:0;box-shadow:none}
