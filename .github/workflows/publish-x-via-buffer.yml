@@ -1,0 +1,41 @@
+name: Publish SERIE W X via Buffer
+on:
+  schedule:
+    - cron: '0 0 * * *' # 09:00 Japan time
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Preview and validate; do not publish
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+concurrency:
+  group: seriewa-buffer-x-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test safe posting
+        run: node scripts/test-publish-x-via-buffer.mjs
+      - name: Preview and verify connection
+        if: github.event_name == 'workflow_dispatch' && inputs.dry_run
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: node scripts/publish-x-via-buffer.mjs --dry-run
+      - name: Publish today's live blog to official X
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: node scripts/publish-x-via-buffer.mjs
