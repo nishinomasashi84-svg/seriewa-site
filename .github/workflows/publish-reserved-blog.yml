@@ -23,6 +23,7 @@ on:
       - '.github/workflows/publish-reserved-blog.yml'
       - 'scripts/publish-reserved-blog.mjs'
       - '.seriewa/blog-queue/**'
+      - '.seriewa/blog-trigger/**' # lightweight ChatGPT trigger; existing cron remains enabled
 permissions:
   contents: read
 concurrency:
