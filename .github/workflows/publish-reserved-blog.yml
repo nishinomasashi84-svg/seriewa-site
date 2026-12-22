@@ -1,0 +1,133 @@
+name: Publish reserved SERIE W blog
+on:
+  schedule:
+    - cron: '0 23 * * *' # 08:00 JST
+    - cron: '30 23 * * *' # retry 08:30 JST
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Validate queued articles without publishing
+        type: boolean
+        default: true
+      test_date:
+        description: Scheduled date to test (YYYY-MM-DD); empty = next queued date
+        type: string
+        required: false
+  push:
+    branches: [seriewa-reservation-v1]
+    paths:
+      - '.github/workflows/publish-reserved-blog.yml'
+      - 'scripts/publish-reserved-blog.mjs'
+      - '.seriewa/blog-queue/**'
+permissions:
+  contents: read
+concurrency:
+  group: seriewa-blog-publish
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry_run)
+    permissions:
+      contents: read
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate all future articles with isolated checkout
+        env:
+          TEST_DATE: ${{ inputs.test_date }}
+        run: node scripts/test-reserved-blog.mjs
+      - name: Check Pages mode and smoke-test existing main rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mode="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)"
+          echo "Configured Pages mode: $mode"
+          if [ "$mode" = legacy ]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
+            echo "Existing main rebuild request accepted (no blog changes)"
+          elif [ "$mode" = workflow ]; then
+            echo "Custom Pages deployment configured; live deploy must be confirmed at cutover"
+          else
+            exit 1
+          fi
+  publish:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run))
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    environment: github-pages
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    env:
+      SERIEWA_UPDATE_RESULT_FILE: /tmp/seriewa-reserved-result.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check activation and Pages deployment mode
+        id: config
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! test -f .seriewa/reservation-enabled.json; then
+            echo 'enabled=false' >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          node -e 'const c=require("./.seriewa/reservation-enabled.json");if(c.enabled!==true)process.exit(1)'
+          mode="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)"
+          case "$mode" in legacy|workflow) ;; *) echo "Unsupported Pages mode: $mode"; exit 1;; esac
+          echo "enabled=true" >> "$GITHUB_OUTPUT"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+      - name: Generate today's article (or resume verification)
+        if: steps.config.outputs.enabled == 'true'
+        id: generate
+        run: |
+          node scripts/publish-reserved-blog.mjs
+          already="$(node -p 'Boolean(require(process.env.SERIEWA_UPDATE_RESULT_FILE).already_verified)')"
+          echo "already=$already" >> "$GITHUB_OUTPUT"
+      - name: Commit article, indexes and pending receipt atomically
+        if: steps.config.outputs.enabled == 'true' && steps.generate.outputs.already == 'false'
+        run: |
+          git diff --check
+          slug="$(node -p 'require(process.env.SERIEWA_UPDATE_RESULT_FILE).slug')"
+          id="$(node -p 'require(process.env.SERIEWA_UPDATE_RESULT_FILE).request_id')"
+          git config user.name 'SERIE W Blog Bot'
+          git config user.email '250153830+nishinomasashi84-svg@users.noreply.github.com'
+          git add -- "blog/$slug/index.html" blog/index.html index.html sitemap.xml ".seriewa/blog-results/$id.json"
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish reserved SERIE W blog ($id)"
+            git push origin HEAD:main
+          fi
+      - name: Request branch-based Pages rebuild
+        if: steps.config.outputs.enabled == 'true' && steps.generate.outputs.already == 'false' && steps.config.outputs.mode == 'legacy'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null
+      - name: Prepare Pages artifact for Actions-based deployment
+        if: steps.config.outputs.enabled == 'true' && steps.generate.outputs.already == 'false' && steps.config.outputs.mode == 'workflow'
+        run: |
+          mkdir /tmp/seriewa-pages
+          git archive HEAD | tar -x -C /tmp/seriewa-pages --exclude=.seriewa --exclude=.github --exclude=scripts
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.config.outputs.enabled == 'true' && steps.generate.outputs.already == 'false' && steps.config.outputs.mode == 'workflow'
+        with:
+          path: /tmp/seriewa-pages
+      - uses: actions/deploy-pages@v4
+        if: steps.config.outputs.enabled == 'true' && steps.generate.outputs.already == 'false' && steps.config.outputs.mode == 'workflow'
+      - name: Verify live public content and record result
+        if: steps.config.outputs.enabled == 'true' && steps.generate.outputs.already == 'false'
+        run: |
+          node scripts/verify-reserved-blog.mjs
+          id="$(node -p 'require(process.env.SERIEWA_UPDATE_RESULT_FILE).request_id')"
+          git add ".seriewa/blog-results/$id.json"
+          git commit -m "Record verified reserved SERIE W blog $id"
+          git push origin HEAD:main
