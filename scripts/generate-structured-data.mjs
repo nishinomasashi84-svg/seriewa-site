@@ -7,7 +7,7 @@ const checkOnly = process.argv.includes("--check");
 const marker = "data-seriewa-structured-data";
 const organizationId = "https://seriew.com/#organization";
 const websiteId = "https://seriew.com/#website";
-const today = new Intl.DateTimeFormat("en-CA", {
+const today = process.env.SERIEWA_PUBLICATION_DATE || new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Tokyo",
   year: "numeric",
   month: "2-digit",
@@ -254,7 +254,9 @@ const articlePaths = fs.readdirSync(path.join(repoRoot, "blog"), { withFileTypes
   .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(repoRoot, "blog", entry.name, "index.html")))
   .map((entry) => `blog/${entry.name}/index.html`)
   .sort();
-const paths = ["index.html", "schedule/index.html", "blog/index.html", ...articlePaths];
+const onlyArticle = process.argv.find(arg => arg.startsWith("--only-article="))?.slice("--only-article=".length);
+if (onlyArticle && !articlePaths.includes(onlyArticle)) fail("Invalid article for targeted generation");
+const paths = onlyArticle ? [onlyArticle] : ["index.html", "schedule/index.html", "blog/index.html", ...articlePaths];
 const changed = [];
 
 for (const relativePath of paths) {
@@ -278,3 +280,4 @@ for (const relativePath of paths) {
 
 if (checkOnly && changed.length) fail(`structured data is missing or stale: ${changed.join(", ")}`);
 console.log(JSON.stringify({ checked: paths.length, articles: articlePaths.length, changed, status: checkOnly ? "valid" : "generated" }, null, 2));
+
