@@ -28,6 +28,9 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry_run)
+    permissions:
+      contents: read
+      pages: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -37,10 +40,26 @@ jobs:
         env:
           TEST_DATE: ${{ inputs.test_date }}
         run: node scripts/test-reserved-blog.mjs
+      - name: Check Pages mode and smoke-test existing main rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mode="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)"
+          echo "Configured Pages mode: $mode"
+          if [ "$mode" = legacy ]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
+            echo "Existing main rebuild request accepted (no blog changes)"
+          elif [ "$mode" = workflow ]; then
+            echo "Custom Pages deployment configured; live deploy must be confirmed at cutover"
+          else
+            exit 1
+          fi
   publish:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run))
     runs-on: ubuntu-latest
     timeout-minutes: 18
+    environment: github-pages
     permissions:
       contents: write
       pages: write
