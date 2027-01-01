@@ -1,0 +1,190 @@
+/* 2027 Japanese New Year skin. All changes are scoped to the temporary class. */
+html.newyear-2027 {
+  --ny-red: #97242e;
+  --ny-deep: #6d1724;
+  --ny-cream: #fff9ed;
+  --ny-gold: #edcd87;
+  --ny-gold-dark: #93641e;
+  --ny-gold-line: #d5ae65;
+  --ny-hero-bg: radial-gradient(ellipse at 100% 0%, rgba(240,181,82,.21), transparent 50%),
+    repeating-linear-gradient(128deg, transparent 0 112px, rgba(255,235,180,.055) 112px 113px),
+    linear-gradient(115deg, #7c1727, #a82f37 64%, #8c202d);
+  --paper:#faf4e9;
+  --cream:#fff9ed;
+  --card:#fffdf7;
+  --red:#97242e;
+  --red2:#7c1727;
+  --yellow:#edcd87;
+  --line:rgba(109,23,36,.15);
+}
+.newyear-2027 .r-header,
+.newyear-2027 .blog-header {
+  background: #fffdfa;
+  border-bottom-color: rgba(151,36,46,.22);
+}
+.newyear-2027 .r-logo-ball {
+  background: var(--ny-red);
+  border-color: var(--ny-gold-line);
+  box-shadow: 0 0 0 2px #fff0c9;
+}
+.newyear-2027 .r-top-quicknav {
+  background:#fffdfa;
+  border-bottom-color:#e8d9b9;
+}
+.newyear-2027 .r-top-quicknav a:hover { background:#f8efdf; }
+.newyear-2027 .ny-greeting {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  width:100%;
+  background: #fff9ed;
+  color: var(--ny-deep);
+  border-block: 1px solid var(--ny-gold-line);
+  box-shadow: inset 0 4px 0 #f3e2b7, inset 0 -4px 0 #f3e2b7;
+  padding: 17px 5vw 18px;
+}
+.newyear-2027 .ny-greeting::before,
+.newyear-2027 .ny-greeting::after {
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  z-index:-1;
+  inset-block:0;
+  width:32%;
+  opacity:.48;
+  background-image: repeating-radial-gradient(circle at 50% 100%, transparent 0 11px, #ca9d4b 12px 13px, transparent 14px 21px);
+  background-size:76px 38px;
+  background-position:0 2px;
+}
+.newyear-2027 .ny-greeting::before {
+  left:0;
+  mask-image:linear-gradient(to right, black, transparent);
+}
+.newyear-2027 .ny-greeting::after {
+  right:0;
+  mask-image:linear-gradient(to left, black, transparent);
+}
+.newyear-2027 .ny-greeting-inner {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:19px;
+  max-width: 980px;
+  margin:0 auto;
+}
+.newyear-2027 .ny-year {
+  color:var(--ny-red);
+  font:800 clamp(36px,5vw,58px)/.94 Georgia,"Times New Roman",serif;
+  letter-spacing:-.065em;
+  padding-right:20px;
+  border-right:1px solid var(--ny-gold-line);
+  font-variant-numeric:lining-nums tabular-nums;
+}
+.newyear-2027 .ny-greeting-copy { min-width:0; }
+.newyear-2027 .ny-greeting-copy strong {
+  display:block;
+  font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;
+  letter-spacing:.21em;
+  font-size:clamp(22px,2.7vw,35px);
+  line-height:1.15;
+  font-weight:800;
+}
+.newyear-2027 .ny-greeting-copy p {
+  color:#694a34;
+  margin-top:6px;
+  font-size:13px;
+  line-height:1.45;
+  font-weight:600;
+  letter-spacing:.01em;
+}
+/* Keep all real photos and functional schedule cards intact. */
+.newyear-2027 .r-photo-marquee {background:#f9e9c7 !important;}
+.newyear-2027 .r-photo-marquee figure {
+  outline:1px solid rgba(135,89,27,.35);
+  outline-offset:-1px;
+}
+.newyear-2027 .r-hero,
+.newyear-2027 .schedule-page-hero,
+.newyear-2027 .blog-index-hero,
+.newyear-2027 .gallery-hero {
+  background-color:var(--ny-red) !important;
+  background-image:var(--ny-hero-bg) !important;
+  background-repeat:no-repeat !important;
+  background-size:cover !important;
+  color:var(--ny-cream);
+  border-top: 2px solid var(--ny-gold-line);
+  border-bottom: 3px solid var(--ny-gold-line);
+}
+.newyear-2027 .r-hero::before { opacity:.04 !important; }
+.newyear-2027 .r-hero h1,
+.newyear-2027 .r-hero .r-eyebrow,
+.newyear-2027 .r-hero .r-hero-lead {
+  color:var(--ny-cream);
+}
+.newyear-2027 .r-hero h1 em,
+.newyear-2027 .schedule-page-hero h1 em {
+  color:var(--ny-gold);
+  text-shadow:none;
+}
+.newyear-2027 .r-hero .r-eyebrow i { background:var(--ny-gold); }
+.newyear-2027 .r-hero-schedule {
+  background:#fffdfa;
+  color:var(--dark);
+  border:1px solid var(--ny-gold-line);
+  box-shadow:0 14px 36px rgba(64,10,15,.22);
+}
+.newyear-2027 .r-hero-actions a {
+  background:var(--ny-cream);
+  color:var(--ny-deep);
+  border:1px solid var(--ny-gold-line);
+}
+.newyear-2027 .r-hero-actions a:hover { background:#f9dfa1; }
+.newyear-2027 .schedule-page-hero h1,
+.newyear-2027 .schedule-page-hero span,
+.newyear-2027 .gallery-hero h1,
+.newyear-2027 .gallery-hero p,
+.newyear-2027 .blog-index-hero h1,
+.newyear-2027 .blog-index-hero small {
+  color:var(--ny-cream);
+  opacity:1;
+}
+.newyear-2027 .schedule-page-hero p,
+.newyear-2027 .gallery-hero span,
+.newyear-2027 .blog-index-hero p,
+.newyear-2027 .blog-index-hero h1 span { color:var(--ny-gold); }
+.newyear-2027 .r-title-row { border-bottom-color:var(--ny-gold-dark); }
+.newyear-2027 .r-topic-list a.topic:hover { background:#f8ead2; }
+.newyear-2027 .r-topic-list small {
+  background:#f6e6c9;
+  color:var(--ny-deep);
+}
+.newyear-2027 .r-cta,
+.newyear-2027 .schedule-page-cta {
+  background-color:var(--ny-deep);
+  background-image:var(--ny-hero-bg);
+  border-top:3px solid var(--ny-gold-line);
+}
+.newyear-2027 .r-cta h2,
+.newyear-2027 .schedule-page-cta h2,
+.newyear-2027 .schedule-page-cta p { color:var(--ny-cream); }
+.newyear-2027 .r-cta p,
+.newyear-2027 .schedule-page-cta small {color:var(--ny-gold);}
+.newyear-2027 .r-footer,
+.newyear-2027 .blog-footer {border-top:2px solid var(--ny-gold-line);}
+.newyear-2027 a:focus-visible,
+.newyear-2027 button:focus-visible {outline:3px solid #15824c;outline-offset:3px;}
+@media (max-width:640px) {
+  .newyear-2027 .ny-greeting { padding:13px 12px 14px; }
+  .newyear-2027 .ny-greeting-inner {gap:12px;}
+  .newyear-2027 .ny-year {font-size:35px;padding-right:12px;}
+  .newyear-2027 .ny-greeting-copy strong {font-size:23px;letter-spacing:.16em;}
+  .newyear-2027 .ny-greeting-copy p {font-size:11px;margin-top:4px;}
+  .newyear-2027 .ny-greeting::before,
+  .newyear-2027 .ny-greeting::after { width:25%;opacity:.27; }
+  .newyear-2027 .r-hero {padding-top:30px;}
+}
+@media (max-width:360px) {
+  .newyear-2027 .ny-year {font-size:30px;padding-right:9px;}
+  .newyear-2027 .ny-greeting-inner {gap:9px;}
+  .newyear-2027 .ny-greeting-copy p {font-size:10px;}
+}
