@@ -6,6 +6,7 @@
 
   // トップページは自動収集せず、SERIE Wらしさが伝わる写真だけを固定採用する。
   const SELECTED_PHOTOS = [
+    { src: '/blog/nishino-challenge-cup-2026/group-photo.jpg', alt: '2026年12月31日、西野チャレンジカップの参加者集合写真' },
     { src: 'https://res.cloudinary.com/kqvfp4bz/image/upload/f_auto,q_auto,c_fill,w_720,h_420/v1790502741/oulfa89ezz5dch9hnoas.jpg', alt: 'SERIE Wのフットサル活動風景' },
     { src: 'https://res.cloudinary.com/kqvfp4bz/image/upload/f_auto,q_auto,c_fill,w_720,h_420/v1789337768/xizf3ixuygeewhkbfzgu.jpg', alt: 'SERIE Wのフットサル活動風景' },
     { src: 'https://res.cloudinary.com/kqvfp4bz/image/upload/f_auto,q_auto,c_fill,w_720,h_420/v1787486908/hfae4bz6fz7rrh2lvj3y.jpg', alt: '屋内で楽しむSERIE Wのフットサル' },
